@@ -1,0 +1,14 @@
+.git
+.env
+.venv
+**/__pycache__
+**/*.egg-info
+.mypy_cache
+.pytest_cache
+.ruff_cache
+**/target
+build
+dist
+data
+.env.*
+**/.secrets

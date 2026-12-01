@@ -1,0 +1,3 @@
+def process_file(
+    path: str, extension: str, max_tokens: int, overlap: int
+) -> tuple[int, list[tuple[str, int | None, str | None]]]: ...

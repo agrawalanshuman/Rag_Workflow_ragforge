@@ -1,0 +1,61 @@
+name: ragforge
+
+x-ragforge: &ragforge
+  image: ragforge:dev
+  build:
+    context: .
+    args:
+      RAGFORGE_EXTRAS: ${RAGFORGE_EXTRAS:-}
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    DATABASE_URL: postgresql+psycopg://postgres@/ragforge?host=/var/run/postgresql
+    STORAGE_DIR: /data/documents
+    EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-fake}
+    LLM_PROVIDER: ${LLM_PROVIDER:-fake}
+  volumes:
+    - documents:/data/documents
+    - socket:/var/run/postgresql
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: ragforge
+      POSTGRES_HOST_AUTH_METHOD: trust
+    command: ["postgres", "-c", "listen_addresses="]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - socket:/var/run/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "/var/run/postgresql", "-U", "postgres", "-d", "ragforge"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  api:
+    <<: *ragforge
+    command: ["sh", "-ec", "alembic upgrade head && exec uvicorn ragforge.api.app:app --host 0.0.0.0 --port 8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${RAGFORGE_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/readyz', timeout=3).close()"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+
+  worker:
+    <<: *ragforge
+    command: ["python", "-m", "ragforge.ingestion.worker"]
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  documents:
+  pgdata:
+  socket:

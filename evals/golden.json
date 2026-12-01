@@ -1,0 +1,51 @@
+[
+  {
+    "question": "When must borrowers return mountain bean seeds?",
+    "relevant": [
+      "seed-library.md"
+    ]
+  },
+  {
+    "question": "Where does the clock keeper meet tower visitors?",
+    "relevant": [
+      "clock-tower.md"
+    ]
+  },
+  {
+    "question": "Which two places offer guided visits?",
+    "relevant": [
+      "clock-tower.md",
+      "bell-foundry.md"
+    ]
+  },
+  {
+    "question": "Where do foundry groups gather before the mould workshop?",
+    "relevant": [
+      "bell-foundry.md"
+    ]
+  },
+  {
+    "question": "Which pier does the evening ferry leave from?",
+    "relevant": [
+      "ferry.md"
+    ]
+  },
+  {
+    "question": "How long does a replacement lamp chimney take?",
+    "relevant": [
+      "lanterns.md"
+    ]
+  },
+  {
+    "question": "Where is the observatory rain gauge?",
+    "relevant": [
+      "weather.md"
+    ]
+  },
+  {
+    "question": "How does the dye studio get amber wool?",
+    "relevant": [
+      "wool.md"
+    ]
+  }
+]

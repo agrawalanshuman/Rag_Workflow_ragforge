@@ -1,0 +1,25 @@
+[package]
+name = "ragcore"
+version = "0.1.0"
+edition = "2021"
+description = "Document extraction and Unicode-aware chunking for ragforge"
+
+[lib]
+name = "ragcore"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+extension-module = ["pyo3/extension-module"]
+
+[dependencies]
+anyhow = "1"
+lopdf = { version = "0.38", default-features = false }
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+pyo3 = { version = "0.25", optional = true }
+quick-xml = "0.38"
+scraper = "0.24"
+unicode-normalization = "0.1"
+zip = { version = "4.6", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+proptest = "1"
