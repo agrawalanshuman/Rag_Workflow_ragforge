@@ -1,4 +1,10 @@
+# Local configuration and credentials
 .env
+.env.*
+!.env.example
+.secrets/
+
+# Python environments and caches
 .venv/
 __pycache__/
 *.py[cod]
@@ -6,10 +12,9 @@ __pycache__/
 .mypy_cache/
 .pytest_cache/
 .ruff_cache/
+
+# Build output and local documents
 target/
 build/
 dist/
 data/
-.env.*
-!.env.example
-.secrets/

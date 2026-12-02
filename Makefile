@@ -2,7 +2,7 @@ SHELL := /bin/bash
 RAGCORE := crates/ragcore/Cargo.toml
 PYTHON ?= python3
 
-.PHONY: install native lint typecheck rust-test test
+.PHONY: install native format lint typecheck rust-test test
 
 install:
 	$(PYTHON) -m pip install -e '.[dev]'
@@ -12,8 +12,13 @@ native:
 	maturin build -i $(PYTHON) --manifest-path $(RAGCORE) --features extension-module --out build/wheels
 	$(PYTHON) -m pip install --force-reinstall --no-deps build/wheels/ragcore-*.whl
 
+format:
+	ruff format src tests evals
+	cargo fmt --manifest-path $(RAGCORE)
+
 lint:
 	ruff check src tests evals
+	ruff format --check src tests evals
 
 typecheck:
 	mypy src/ragforge

@@ -1,14 +1,19 @@
+# Version control and local configuration
 .git
 .env
+.env.*
+**/.secrets
+
+# Development environments and caches
 .venv
 **/__pycache__
 **/*.egg-info
 .mypy_cache
 .pytest_cache
 .ruff_cache
+
+# Generated output and local documents
 **/target
 build
 dist
 data
-.env.*
-**/.secrets
